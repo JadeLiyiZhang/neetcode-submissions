@@ -1,20 +1,20 @@
 class Solution:
     def isValidSudoku(self, board: List[List[str]]) -> bool:
-        cols = defaultdict(set)
-        rows = defaultdict(set)
-        squares = defaultdict(set)  
-
-        for r in range(9):
-            for c in range(9):
-                if board[r][c] == ".":
+        row_check = [set() for _ in range(9)]
+        col_check = [set() for _ in range(9)]
+        box_check = [set() for _ in range(9)]
+        for i in range(9):
+            for j in range(9):
+                if board[i][j] == '.':
                     continue
-                if ( board[r][c] in rows[r]
-                    or board[r][c] in cols[c]
-                    or board[r][c] in squares[(r // 3, c // 3)]):
+                if board[i][j] in row_check[i]:
                     return False
-
-                cols[c].add(board[r][c])
-                rows[r].add(board[r][c])
-                squares[(r // 3, c // 3)].add(board[r][c])
-
+                if board[i][j] in col_check[j]:
+                    return False
+                row_check[i].add(board[i][j])
+                col_check[j].add(board[i][j])
+            
+                if board[i][j] in box_check[(i // 3) * 3 + j // 3]:
+                    return False
+                box_check[(i // 3) * 3 + j // 3].add(board[i][j])
         return True
