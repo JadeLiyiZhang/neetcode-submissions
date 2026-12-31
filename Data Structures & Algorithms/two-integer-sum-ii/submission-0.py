@@ -1,8 +1,8 @@
 class Solution:
     def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        table = {}
+        mapping = {}
         for i in range(len(numbers)):
-            if target - numbers[i] not in table:
-                table[numbers[i]] = i + 1
-            else:
-                return [table[target - numbers[i]], i + 1]
+            if target - numbers[i] in mapping:
+                return [mapping[target - numbers[i]] + 1, i + 1]
+            mapping[numbers[i]] = i
+        
